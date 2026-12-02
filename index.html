@@ -1,120 +1,64 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111312" />
-
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d3f36b'/%3E%3Cpath d='M5 17h4l3-9 5 17 4-12 2 4h4' fill='none' stroke='%23171a13' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E" />
-
-    <title>Pulse — Browser Drum Machine</title>
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111312" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d3f36b'/%3E%3Cpath d='M5 17h4l3-9 5 17 4-12 2 4h4' fill='none' stroke='%23171a13' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>Pulse — Browser Drum Machine</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
 </head>
-
 <body>
-    <main class="app">
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M3 11h2l2-6 3.2 11L13 8l1.5 3H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>pulse<span class="brand-period">.</span></span>
+      </div>
+      <div class="status"><span class="status-dot" aria-hidden="true"></span> Browser beat studio</div>
+    </header>
 
-        <header class="topbar">
-            <div class="brand">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 20 20" fill="none">
-                        <path d="M3 11h2l2-6 3.2 11L13 8l1.5 3H17"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"/>
-                    </svg>
-                </span>
-                <span>pulse<span style="color: var(--lime)">.</span></span>
-            </div>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Your pocket-sized rhythm lab</div>
+      <h1 id="page-title">Make a little noise.</h1>
+      <p>Tap in a beat, find your groove, and let it loop.</p>
+    </section>
 
-            <div class="status">
-                <span class="status-dot" aria-hidden="true"></span>
-                Browser beat studio
-            </div>
-        </header>
+    <section class="machine" aria-label="Drum machine">
+      <div class="controls">
+        <div class="tempo">
+          <label class="tempo-label" for="tempo">Tempo</label>
+          <div class="tempo-value"><output id="tempo-value" for="tempo">110</output><span>BPM</span></div>
+          <input id="tempo" type="range" min="60" max="180" value="110" aria-label="Tempo in beats per minute" />
+        </div>
+        <div class="transport">
+          <button class="transport-button" id="play-button" type="button" aria-label="Play sequence">
+            <svg id="play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8a.7.7 0 0 1 1.06-.6l7.1 4.9a1.1 1.1 0 0 1 0 1.8l-7.1 4.9a.7.7 0 0 1-1.06-.6V2.8Z"/></svg>
+            <span id="play-label">Play beat</span>
+          </button>
+          <button class="icon-button" id="stop-button" type="button" aria-label="Stop playback" title="Stop">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/></svg>
+          </button>
+        </div>
+      </div>
 
-        <section class="intro" aria-labelledby="page-title">
-            <div class="eyebrow">Your pocket-sized rhythm lab</div>
-            <h1 id="page-title">Make a little noise.</h1>
-            <p>Tap in a beat, find your groove, and let it loop.</p>
-        </section>
+      <div class="pattern-bar">
+        <div class="pattern-name"><span class="section-label">Pattern</span><strong>Late night loop</strong><span class="pattern-badge">16 STEPS</span></div>
+        <div class="pattern-actions">
+          <button class="text-button" id="random-button" type="button">Randomize</button>
+          <button class="text-button" id="clear-button" type="button">Clear</button>
+        </div>
+      </div>
 
-        <section class="machine" aria-label="Drum machine">
-
-            <div class="controls">
-                <div class="tempo">
-                    <label class="tempo-label" for="tempo">Tempo</label>
-
-                    <div class="tempo-value">
-                        <output id="tempo-value" for="tempo">110</output>
-                        <span>BPM</span>
-                    </div>
-
-                    <input id="tempo" type="range"
-                           min="60" max="180" value="110"
-                           aria-label="Tempo in beats per minute" />
-                </div>
-
-                <div class="transport">
-                    <button class="transport-button" id="play-button"
-                            type="button" aria-label="Play sequence">
-                        <svg id="play-icon" viewBox="0 0 16 16"
-                             fill="currentColor" aria-hidden="true">
-                            <path d="M4.5 2.8a.7.7 0 0 1 1.06-.6l7.1 4.9a1.1 1.1 0 0 1 0 1.8l-7.1 4.9a.7.7 0 0 1-1.06-.6V2.8Z"/>
-                        </svg>
-                        <span id="play-label">Play beat</span>
-                    </button>
-
-                    <button class="icon-button" id="stop-button"
-                            type="button" aria-label="Stop playback" title="Stop">
-                        <svg viewBox="0 0 16 16" fill="currentColor"
-                             aria-hidden="true">
-                            <rect x="3.5" y="3.5" width="9" height="9" rx="1.5"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <div class="pattern-bar">
-                <div class="pattern-name">
-                    <span class="section-label">Pattern</span>
-                    <strong>Late night loop</strong>
-                    <span class="pattern-badge">16 STEPS</span>
-                </div>
-
-                <div class="pattern-actions">
-                    <button class="text-button" id="random-button"
-                            type="button">Randomize</button>
-                    <button class="text-button" id="clear-button"
-                            type="button">Clear</button>
-                </div>
-            </div>
-
-            <div class="sequencer" id="sequencer"
-                 aria-label="16-step sequencer"></div>
-
-            <div class="track-footer">
-                <div class="keyboard-hint">
-                    <span>Quick keys</span>
-                    <kbd>Space</kbd>
-                    <span>play / stop</span>
-                    <kbd>1–4</kbd>
-                    <span>preview sounds</span>
-                </div>
-
-                <span class="footer-note">
-                    Made with Web Audio · No samples, just good vibrations
-                </span>
-            </div>
-
-        </section>
-    </main>
-
-    <!-- External JavaScript -->
-    <script src="script.js" defer></script>
+      <div class="sequencer" id="sequencer" aria-label="16-step sequencer"></div>
+      <div class="track-footer">
+        <div class="keyboard-hint"><span>Quick keys</span><kbd>Space</kbd><span>play / stop</span><kbd>1–4</kbd><span>preview sounds</span></div>
+        <span class="footer-note">Made with Web Audio · No samples, just good vibrations</span>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
