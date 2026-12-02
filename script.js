@@ -14,6 +14,7 @@
   const tempoValue = document.querySelector("#tempo-value");
   const playButton = document.querySelector("#play-button");
   const playLabel = document.querySelector("#play-label");
+  const appStatus = document.querySelector("#app-status");
   const stopButton = document.querySelector("#stop-button");
   const randomButton = document.querySelector("#random-button");
   const clearButton = document.querySelector("#clear-button");
@@ -82,6 +83,7 @@
     } catch (error) {
       console.error("Audio preview failed:", error);
       playLabel.textContent = "Audio unavailable";
+      if (appStatus) appStatus.textContent = "Audio unavailable · Check browser support";
     }
   }
 
@@ -283,9 +285,11 @@
       playButton.classList.add("is-playing");
       playButton.setAttribute("aria-label", "Stop sequence");
       playLabel.textContent = "Playing";
+      if (appStatus) appStatus.textContent = "Playing · 4 tracks";
     } catch (error) {
       console.error("Playback failed:", error);
       playLabel.textContent = "Audio unavailable";
+      if (appStatus) appStatus.textContent = "Audio unavailable · Check browser support";
     }
   }
 
@@ -299,6 +303,7 @@
     playButton.classList.remove("is-playing");
     playButton.setAttribute("aria-label", "Play sequence");
     playLabel.textContent = "Play beat";
+    if (appStatus) appStatus.textContent = "Ready · 4 tracks";
   }
 
   function togglePlayback() {
@@ -359,4 +364,5 @@
   loadSavedPattern();
   buildSequencer();
   savePattern();
+  if (appStatus) appStatus.textContent = "Ready · 4 tracks";
 })();
