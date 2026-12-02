@@ -47,7 +47,7 @@ Pulse/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/pulse.git
+git clone https://github.com/SUPRAJ29DB/pulse.git
 ```
 
 ### 2. Navigate to the Project Directory
